@@ -16,6 +16,10 @@ const DEFAULT_SETTINGS = {
   shortPackSec: 300,        // ショート1パックの長さ
   maxOverrunSec: 1800,      // 超過課金の上限（戻り忘れで破産しないように）
   passFileName: '視聴パス.md',
+  // 支払い後に開く先。
+  //   x-safari-https://m.youtube.com … Safariで開く（YouTubeアプリのオートメーションが再発火しない）
+  //   youtube://                      … YouTubeアプリで開く（ショートカット側でパスを消す方式のとき）
+  launchUrl: 'x-safari-https://m.youtube.com',
 };
 
 const KINDS = {
@@ -460,7 +464,8 @@ class GateModal extends Modal {
       text: 'Obsidianに戻ってきた時点で、実際に見た時間が精算されます。',
     });
 
-    const a = el.createEl('a', { cls: 'vp-launch', href: 'youtube://', text: 'YouTubeを開く' });
+    const url = this.plugin.s().launchUrl || 'x-safari-https://m.youtube.com';
+    const a = el.createEl('a', { cls: 'vp-launch', href: url, text: 'YouTubeを開く' });
     a.addEventListener('click', () => {
       window.setTimeout(() => this.close(), 300);
     });
@@ -518,6 +523,21 @@ class VaultPassSettingTab extends PluginSettingTab {
 
     el.createEl('h3', { text: 'そのほか' });
     this.num('ショート1パックの秒数', '', 'shortPackSec', 30, 86400);
+
+    new Setting(el)
+      .setName('支払い後に開くURL')
+      .setDesc(
+        'x-safari-https://m.youtube.com … Safariで開く（YouTubeアプリのオートメーションが再発火しないので推奨）。' +
+        ' https://m.youtube.com … アプリに飛ぶことがある。' +
+        ' youtube:// … アプリで開く。'
+      )
+      .addText((t) => t
+        .setValue(this.plugin.s().launchUrl)
+        .onChange(async (v) => {
+          if (!v.trim()) return;
+          this.plugin.s().launchUrl = v.trim();
+          await this.plugin.save();
+        }));
 
     new Setting(el)
       .setName('パスのファイル名')
