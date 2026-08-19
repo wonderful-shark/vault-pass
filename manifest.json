@@ -1,0 +1,9 @@
+{
+  "id": "vault-pass",
+  "name": "Vault Pass",
+  "version": "0.1.0",
+  "minAppVersion": "1.4.0",
+  "description": "Obsidianで書いた分だけYouTubeの視聴時間が貯まる。ノートが通貨になる視聴チケット制。",
+  "author": "wonderful-shark",
+  "isDesktopOnly": false
+}

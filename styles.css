@@ -1,0 +1,148 @@
+.vault-pass-modal .vp-title {
+  text-align: center;
+  margin: 0 0 0.6em;
+}
+
+.vault-pass-modal .vp-balance {
+  text-align: center;
+  padding: 0.8em 0 1em;
+}
+
+.vault-pass-modal .vp-num {
+  font-size: 2.6em;
+  font-weight: 700;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-normal);
+}
+
+.vault-pass-modal .vp-cap {
+  font-size: 0.85em;
+  color: var(--text-muted);
+  margin-top: 0.3em;
+}
+
+.vault-pass-modal .vp-debt {
+  background: var(--background-modifier-error);
+  color: var(--text-on-accent);
+  border-radius: var(--radius-m);
+  padding: 0.6em 0.8em;
+  font-size: 0.85em;
+  margin-bottom: 0.8em;
+  text-align: center;
+}
+
+.vault-pass-modal .vp-today {
+  text-align: center;
+  font-size: 0.8em;
+  color: var(--text-muted);
+  margin-bottom: 1.2em;
+}
+
+.vault-pass-modal .vp-options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+}
+
+.vault-pass-modal .vp-option {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.15em;
+  width: 100%;
+  min-height: 3.2em;
+  padding: 0.7em 1em;
+  text-align: left;
+  border-radius: var(--radius-m);
+  cursor: pointer;
+}
+
+.vault-pass-modal .vp-option-label {
+  font-size: 1.05em;
+  font-weight: 600;
+}
+
+.vault-pass-modal .vp-option-sub {
+  font-size: 0.78em;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.vault-pass-modal .vp-option.vp-locked {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.vault-pass-modal .vp-hint {
+  margin-top: 1em;
+  padding: 0.7em 0.9em;
+  border-left: 3px solid var(--interactive-accent);
+  background: var(--background-secondary);
+  border-radius: var(--radius-s);
+  font-size: 0.85em;
+  color: var(--text-muted);
+}
+
+.vault-pass-modal .vp-history {
+  margin-top: 1.4em;
+  border-top: 1px solid var(--background-modifier-border);
+  padding-top: 0.8em;
+}
+
+.vault-pass-modal .vp-history-title {
+  font-size: 0.75em;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-faint);
+  margin-bottom: 0.4em;
+}
+
+.vault-pass-modal .vp-history-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6em;
+  font-size: 0.82em;
+  padding: 0.2em 0;
+}
+
+.vault-pass-modal .vp-h-time {
+  color: var(--text-faint);
+  font-variant-numeric: tabular-nums;
+  flex: 0 0 auto;
+}
+
+.vault-pass-modal .vp-h-reason {
+  color: var(--text-muted);
+  flex: 1 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.vault-pass-modal .vp-h-amt {
+  flex: 0 0 auto;
+  font-variant-numeric: tabular-nums;
+}
+
+.vault-pass-modal .vp-plus  { color: var(--color-green); }
+.vault-pass-modal .vp-minus { color: var(--color-red); }
+.vault-pass-modal .vp-zero  { color: var(--text-faint); }
+
+.vault-pass-modal .vp-launch-note {
+  text-align: center;
+  font-size: 0.85em;
+  color: var(--text-muted);
+  margin-bottom: 1.2em;
+}
+
+.vault-pass-modal a.vp-launch {
+  display: block;
+  text-align: center;
+  padding: 0.9em 1em;
+  border-radius: var(--radius-m);
+  background: var(--interactive-accent);
+  color: var(--text-on-accent);
+  font-weight: 600;
+  text-decoration: none;
+}
